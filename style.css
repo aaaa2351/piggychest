@@ -550,7 +550,7 @@ nav .hamburger {
   position: relative;
   z-index: 2;
   padding: 60px 0 100px;
-  border-radius: 0px 0px 80px 80px;
+  border-radius: 0 0 clamp(2rem, 10vw, 3rem) clamp(2rem, 10vw, 5rem);
 }
 /* .cardSection::after{
   content: '';
@@ -2299,8 +2299,13 @@ img.main_img_s.show {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    pointer-events: auto;
+    justify-content: start;
     font-weight: 600;
+    height: 100vh;
+    /* position: fixed;
+    left: 0; */
+    /* bottom: 0; */
   }
 
   .ham_menu ul {
@@ -2486,11 +2491,11 @@ img.main_img_s.show {
   .header_img img.img11 {
     right: 0;
   }
-  .header_img img.img1111 {
+  .header_img img.img1111 5
     left: 0;
   }
   .getApp .getAppBtns button {
-    font-size: 12px;
+    font-size: 14px;
     padding: 10px 15px;
   }
   .stickyImg img{
