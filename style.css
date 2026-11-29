@@ -2302,7 +2302,7 @@ img.main_img_s.show {
     pointer-events: auto;
     justify-content: start;
     font-weight: 600;
-    height: 100vh;
+    /* height: 100vh; */
     /* position: fixed;
     left: 0; */
     /* bottom: 0; */
