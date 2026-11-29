@@ -153,18 +153,20 @@ function startPage() {
   iframeObserve.observe(iframe);
 }
 
-window.addEventListener("click", () => {
-  clearTimeout(pTime);
-  iframe.classList.remove("playing");
-  iframe.contentWindow.postMessage(
-    JSON.stringify({
-      event: "command",
-      func: "pauseVideo",
-      args: [],
-    }),
-    "*",
-  );
-  imgVid.classList.remove("play");
+window.addEventListener("click", (e) => {
+  if (!e.target.closest(".vid") && !e.target.closest("iframe")) {
+    clearTimeout(pTime);
+      iframe.classList.remove("playing");
+      iframe.contentWindow.postMessage(
+        JSON.stringify({
+          event: "command",
+          func: "pauseVideo",
+          args: [],
+        }),
+        "*"
+      );
+      imgVid.classList.remove("play");
+  }
 });
 
 hamburger.onclick = function () {
@@ -188,6 +190,7 @@ document.querySelectorAll(".card").forEach((card) => {
     }
   });
 });
+introVideo.play()
 function finished() {
   intro.classList.add("finished");
   introVideo.pause();
@@ -235,33 +238,13 @@ muteBtnt.onclick = function () {
   console.log(introVideo.muted);
 };
 
-function checkVidToPlay() {
-  if (window.innerWidth < 1100 && window.innerWidth > 500) {
-    console.log("wrks  width<1100");
-    introVideo.src = "video/mobile.mp4";
-  }
-  if (window.innerWidth <= 500) {
-    console.log("wrks width>=500");
-    introVideo.src = "video/smallMobile.mp4";
-  }
-  if (window.innerWidth > 1100) {
-    console.log("wrks width>1100");
-    introVideo.src = "video/intro.mp4";
-  }
-}
-checkVidToPlay();
-window.addEventListener("resize", () => {
-  checkVidToPlay();
-});
 
 let storedCookie = localStorage.getItem("cookiesShow");
 let showCook = storedCookie === null ? true : storedCookie === "true";
 
 if (!showCook) {
   cookie.classList.add("hiddenCookie");
-} else {
-  cookie.classList.remove("hiddenCookie");
-}
+} 
 cookieBtns.forEach((cookieBtn) => {
   cookieBtn.addEventListener("click", () => {
     cookie.classList.add("hiddenCookie");
@@ -271,7 +254,9 @@ cookieBtns.forEach((cookieBtn) => {
 });
 console.log(showCook)
 window.addEventListener("scroll", () => {
+  if(scrollY>=100){
   if (showCook) {
     cookie.classList.remove("hiddenCookie");
   }
+}
 });

@@ -1107,9 +1107,6 @@ nav .hamburger {
   align-self: center;
 }
 .txts_open_house .lmm {
-  font-size: 16px;
-  font-weight: 600;
-  text-align: center;
   max-width: 165px;
   cursor: pointer;
   white-space: nowrap;
@@ -1117,7 +1114,14 @@ nav .hamburger {
   border: 1px solid transparent;
   border-radius: 12px;
   background: #1836d4;
+}
+.txts_open_house .lmm a{
   color: rgb(255, 255, 255);
+  white-space: nowrap;
+    font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+
 }
 .lmm i {
   color: white;
@@ -2068,6 +2072,9 @@ img.main_img_s.show {
     justify-content: center;
     gap: 40px;
   }
+  .card .txtCard p {
+    text-align: left;
+  }
   .hero *,
   p {
     text-align: center;
@@ -2094,7 +2101,7 @@ img.main_img_s.show {
     justify-content: space-between;
     padding: 0.4rem 2rem;
     max-width: 900px;
-    padding-right: 0;
+    /* padding-right: 0; */
   }
   .getApp {
     align-items: center;
@@ -2413,6 +2420,14 @@ img.main_img_s.show {
   .cookieswrap p{
     text-align: left;
   }
+  /* .vid{
+    height: fit-content;
+    width: fit-content;
+  } */
+  /* .vid iframe {
+
+    aspect-ratio: 9 / 16;
+  } */
 }
 
 @media (max-width: 768px) {

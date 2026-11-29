@@ -25,15 +25,18 @@
   </head>
   <body>
     <div class="intro">
-      <video
+      <!-- <video
         class="introVideo"
-        autoplay
         muted
         playsinline
         preload="auto"
         src="video/intro.mp4"
-      ></video>
-
+      ></video> -->
+      <video class="introVideo" muted autoplay playsinline preload="auto">
+        <source src="video/smallMobile.mp4" media="(max-width: 500px)" />
+        <source src="video/mobile.mp4" media="(max-width: 1100px)" />
+        <source src="video/intro.mp4" />
+      </video>
       <div class="instrc">
         <div class="muteBtnt">
           <i class="muteIcon fa-solid fa-volume-xmark"></i>
@@ -41,7 +44,7 @@
         </div>
         <button class="skipIntro">Skip Intro</button>
         <div class="dontShow">
-          <input type="checkbox" class="dontShowInput" name="" id="" />
+          <input type="checkbox" class="dontShowInput" />
           <label>Don't Show This Again</label>
         </div>
       </div>
@@ -55,7 +58,7 @@
           <div class="links">
             <ul>
               <li class="link link1">
-                <a href="#save">
+                <a href="#sv">
                   Save
                   <i class="fa-solid fa-chevron-down"> </i>
                 </a>
@@ -343,30 +346,25 @@
     </header>
     <div class="cookie hiddenCookie">
       <div class="cookieswrap">
-      <div class="cookTxt">
-        <h1>Cookie Notification</h1>
-        <p>
-          We use cookies and similar technologies to ensure the proper
-          functioning of our website and improve your experience. You may choose
-          to manage your preferences by accepting all cookies or rejecting
-          optional cookies at any time. By selecting “Accept All,” you consent
-          to the collection and processing of your personal data through
-          cookies. For more information on how we use cookies and process
-          personal data, please see our privacy policy <a href="#">here</a>
-        </p>
+        <div class="cookTxt">
+          <h1>Cookie Notification</h1>
+          <p>
+            We use cookies and similar technologies to ensure the proper
+            functioning of our website and improve your experience. You may
+            choose to manage your preferences by accepting all cookies or
+            rejecting optional cookies at any time. By selecting “Accept All,”
+            you consent to the collection and processing of your personal data
+            through cookies. For more information on how we use cookies and
+            process personal data, please see our privacy policy
+            <a href="#">here</a>
+          </p>
+        </div>
+        <div class="btnCookies">
+          <button class="accept">Accept All</button>
+          <button class="reject">Decline optional cookies</button>
+          <a class="prefs" href="#"> Manage Preferences </a>
+        </div>
       </div>
-      <div class="btnCookies">
-        <button class="accept">
-          Accept All
-        </button>
-        <button class="reject">
-Decline optional cookies
-        </button>
-        <a class="prefs" href="#">
-          Manage Preferences
-        </a>
-      </div>
-    </div>
     </div>
     <main>
       <section class="hero" id="h_sec">
@@ -463,10 +461,10 @@ Decline optional cookies
               </p>
             </div>
           </div>
-          <div class="texts">
+          <a href='https://www.piggyvest.com/security' class="texts">
             <p>More on our security measures</p>
             <i class="fa-solid fa-chevron-right"></i>
-          </div>
+          </a>
         </div>
       </section>
       <section class="cardSection" id="sv">
@@ -785,6 +783,7 @@ Decline optional cookies
           <iframe
             class="vidFrame"
             width="1013"
+            loading="lazy"
             height="675"
             src="https://www.youtube.com/embed/5MJVj5h4uoU?enablejsapi=1&mute=1"
             title='Saver of the Month | "Being a First Child Affected Me Financially"'
@@ -801,7 +800,6 @@ Decline optional cookies
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
           ></iframe>
-
           <img class="img11" src="images/download (19).svg" alt="" />
           <img class="img1" src="images/download (20).svg" alt="" />
         </div>
@@ -835,8 +833,10 @@ Decline optional cookies
                 play games, and receive real-time feedback on our products.
               </p>
               <button class="lmm">
+                <a href="https://www.piggyvest.com/openhouse">
                 Learn More
                 <i class="fa-solid fa-arrow-right"></i>
+              </a>
               </button>
             </div>
           </div>
